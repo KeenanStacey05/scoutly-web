@@ -30,7 +30,7 @@ const App = () => {
                 borderRadius: '4px'
               }}
             >
-              Tasky
+              Scoutly
             </Typography>
           </Container>
         </Header>

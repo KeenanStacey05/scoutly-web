@@ -1,7 +1,7 @@
 import Task from '../components/Task';
 import AddTaskForm from '../components/Form';
 import { useState, useEffect } from 'react';
-import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
+import { getTasks, addTask, deleteTask, updateTask } from "../api/scoutly-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 
