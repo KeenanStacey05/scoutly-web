@@ -16,10 +16,11 @@ function PlayersPage() {
   }, []);
 
   const [formState, setFormState] = useState({
-    title: "",
-    description: "",
-    deadline: "",
-    priority: "Low"
+    name: "",
+    position: "",
+    club: "",
+    age: "",
+    rating: ""
   });
 
   //console.log(formState);
@@ -43,20 +44,23 @@ function PlayersPage() {
     let form = { ...formState };
 
     switch (event.target.name) {
-      case "title":
-        form.title = event.target.value;
+      case "name":
+        form.name = event.target.value;
         break;
-      case "description":
-        form.description = event.target.value;
+      case "position":
+        form.position = event.target.value;
         break;
-      case "deadline":
-        form.deadline = event.target.value;
+      case "club":
+        form.club = event.target.value;
         break;
-      case "priority":
-        form.priority = event.target.value;
+      case "age":
+        form.age = event.target.value;
+        break;
+      case "rating":
+        form.rating = event.target.value;
         break;
       default:
-        form = formState;
+        break;
     }
     setFormState(form);
   }
