@@ -25,12 +25,6 @@ function PlayersPage() {
 
   //console.log(formState);
 
-  const doneHandler = (playerIndex) => {
-    const players = [...playerState.players];
-    players[playerIndex].done = !players[playerIndex].done;
-    updatePlayer(players[playerIndex]);
-    setPlayerState({ players });
-  }
 
   const deleteHandler = (playerIndex) => {
     const players = [...playerState.players];
@@ -87,13 +81,12 @@ function PlayersPage() {
         >
           {playerState.players.map((player, index) => (
             <Player
-              title={player.title}
-              description={player.description}
-              deadline={player.deadline}
-              done={player.done}
-              priority={player.priority}
+              name={player.name}
+              position={player.position}
+              club={player.club}
+              age={player.age}
+              rating={player.rating}
               key={player._id}
-              markDone={() => doneHandler(index)}
               deletePlayer={() => deleteHandler(index)}
             />
           ))}

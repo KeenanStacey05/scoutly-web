@@ -6,38 +6,25 @@ import CardContent from "@mui/material/CardContent";
 import CardHeader from "@mui/material/CardHeader";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
-import DoneIcon from "@mui/icons-material/Done";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Chip from "@mui/material/Chip";
 
 const Player = (props) => {
-  const priorityColor = () => {
-    switch (props.priority) {
-      case "Low":
-        return "green";
-      case "Medium":
-        return "yellow";
-      case "High":
-        return "red";
-      default:
-        return "lightgrey";
-    }
-  };
 
   return (
     <Grid key={props.id} size={{ xs: 12, sm: 6, md: 4 }}>
       <Card
         sx={{
-          backgroundColor: props.done ? "success.light" : "primary.light",
+          backgroundColor: "primary.light",
           borderRadius: "3px",
           padding: "20px",
           border: "1px solid",
-          borderColor: props.done ? "success.main" : "primary.main",
+          borderColor: "primary.main",
           boxShadow: 3,
         }}
       >
         <CardHeader
-          title={props.title}
+          title={props.name}
           sx={{
             backgroundColor: "white",
             borderRadius: "3px",
@@ -57,19 +44,17 @@ const Player = (props) => {
               justifyContent: "center",
               alignItems: "baseline",
               mb: 2,
+              gap: 2,
               padding: "20px",
             }}
           >
             <Chip
-              label={props.done ? "Completed" : "In Progress"}
-              color={props.done ? "success" : "warning"}
+              label={props.position}
               size="small"
-              variant="outlined"
-              icon={props.done ? <DoneIcon /> : undefined}
-              sx={{ mb: 1, fontWeight: 600 }}
+              sx={{ fontWeight: 600 }}
             />
             <Typography component="p" variant="subtitle2" color="text.primary">
-              Due: {props.deadline}
+              Age: {props.age}
             </Typography>
           </Box>
 
@@ -77,9 +62,16 @@ const Player = (props) => {
             component="p"
             variant="subtitle1"
             align="center"
-            sx={{ fontStyle: "italic" }}
           >
-            {props.description}
+            Club: {props.club}
+          </Typography>
+
+          <Typography
+            component="p"
+            variant="subtitle1"
+            align="center"
+          >
+            Rating: {props.rating}/10
           </Typography>
         </CardContent>
 
@@ -89,16 +81,7 @@ const Player = (props) => {
             padding: "20px",
           }}
         >
-          <Button
-            variant="contained"
-            size="small"
-            color="success"
-            startIcon={<DoneIcon />}
-            onClick={props.markDone}
-            sx={{ borderRadius: 5, textTransform: "none" }}
-          >
-            Done
-          </Button>
+
 
           <Button
             variant="contained"
