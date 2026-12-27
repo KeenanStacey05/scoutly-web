@@ -14,9 +14,9 @@ router.get('/', async (req, res) => {
 router.get('/:id', asyncHandler(async (req, res) => {
     const player = await Player.findOne({ _id: req.params.id, userId: req.user._id });
     if (player) {
-        return res.status(404).json({ code: 404, msg: 'Player not found' });
+        return res.status(200).json(player);
     }
-    res.status(200).json(player);
+    res.status(404).json({ code: 404, msg: 'Unable to find Player' });
 }));
 
 
@@ -31,9 +31,11 @@ router.post('/', asyncHandler(async (req, res) => {
 
 router.put('/:id', async (req, res) => {
     if (req.body._id) delete req.body._id;
+    if (req.body.userId) delete req.body.userId;
     const result = await Player.updateOne({
         _id: req.params.id,
-    }, req.body);
+        userId: req.user._id,
+    }, req.body, { runValidators: true });
     if (result.matchedCount) {
         res.status(200).json({ code:200, msg: 'Player Updated Successfully' });
     } else {
@@ -45,6 +47,7 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     const result = await Player.deleteOne({
         _id: req.params.id,
+        userId: req.user._id,
     });
     if (result.deletedCount) {
         res.status(204).json();
@@ -53,9 +56,6 @@ router.delete('/:id', async (req, res) => {
     }
 });
 
-router.get('/user/:uid', async (req, res) => {
-    const players = await Player.find({ userId: `${req.params.uid}`});
-    res.status(200).json(players);
-});
+
 
 export default router;
