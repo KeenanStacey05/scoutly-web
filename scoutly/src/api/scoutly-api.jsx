@@ -9,6 +9,16 @@ export const getPlayers = async () => {
     return response.json();
 };
 
+export const getPlayerById = async (id) => {
+    const response = await fetch(
+        `http://localhost:8080/api/players/${id}`, {
+            headers: {
+                'Authorization': window.localStorage.getItem('token')
+            }
+        }
+    )
+    return response.json();
+};
 
 export const addPlayer = async(data) => {
     const res = await fetch(
