@@ -110,6 +110,7 @@ function PlayersPage() {
           <AddPlayerForm
             submit={formSubmitHandler}
             change={formChangeHandler}
+            values={formState}
           />
         </Grid>
       </Container>

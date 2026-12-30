@@ -17,6 +17,7 @@ const AddPlayerForm = (props) => {
           id="outlined-required"
           name="name"
           label="Player Name"
+          value={props.values.name}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -24,9 +25,11 @@ const AddPlayerForm = (props) => {
 
       <div>
         <TextField
+          required
           select
           name="position"
           label="Position"
+          value={props.values.position}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         >
@@ -41,6 +44,7 @@ const AddPlayerForm = (props) => {
         <TextField
           name="club"
           label="Club"
+          value={props.values.club}
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
         />
@@ -51,6 +55,7 @@ const AddPlayerForm = (props) => {
           required
           name="age"
           label="Age 15-45"
+          value={props.values.age}
           slotProps={{ inputLabel: { shrink: true } }}
           type="number"
           onChange={(event) => props.change(event)}
@@ -62,6 +67,7 @@ const AddPlayerForm = (props) => {
           required
           name="rating"
           label="Rating 1-10"
+          value={props.values.rating}
           type="number"
           slotProps={{ inputLabel: { shrink: true } }}
           onChange={(event) => props.change(event)}
