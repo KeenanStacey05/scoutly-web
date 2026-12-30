@@ -5,6 +5,7 @@ import PlayersPage from "./pages/playersPage";
 import StartPage from "./pages/startPage";
 import ProfilePage from "./pages/profilePage";
 import EditPlayerPage from "./pages/editPlayerPage";
+import PlayerDetailsPage from "./pages/playerDetailsPage";
 import AuthContextProvider from "./contexts/authContext";
 import ProtectedRoutes from "./protectedRoutes";
 import Header from "./components/SiteHeader";
@@ -43,6 +44,7 @@ const App = () => {
           <Route element={<ProtectedRoutes />}>
             <Route path="/players" element={< PlayersPage />} />
             <Route path="/players/:id/edit" element={< EditPlayerPage />} />
+            <Route path="/players/:id" element={< PlayerDetailsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
