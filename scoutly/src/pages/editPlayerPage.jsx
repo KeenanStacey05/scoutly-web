@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
-import { getPlayerById } from "../api/scoutly-api";
+import { useParams, useNavigate } from "react-router";
+import { getPlayerById, updatePlayer } from "../api/scoutly-api";
 import AddPlayerForm from "../components/Form";
 const EditPlayerPage = () => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const [player, setPlayer] = useState(null);
 
     useEffect(() => {
@@ -16,9 +17,10 @@ const EditPlayerPage = () => {
         setPlayer({ ...player, [event.target.name]: event.target.value });
     };
 
-    const submitHandler = (event) => {
+    const submitHandler = async (event) => {
         event.preventDefault();
-        console.log(player);
+        await updatePlayer(player);
+        navigate("/players");
     };
 
     if (!player) {
