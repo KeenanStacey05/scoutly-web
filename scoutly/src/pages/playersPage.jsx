@@ -81,6 +81,7 @@ function PlayersPage() {
         >
           {playerState.players.map((player, index) => (
             <Player
+              id={player._id}
               name={player.name}
               position={player.position}
               club={player.club}

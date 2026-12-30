@@ -8,7 +8,8 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Chip from "@mui/material/Chip";
-
+import EditIcon from "@mui/icons-material/Edit";
+import { Link } from "react-router";
 const Player = (props) => {
 
   return (
@@ -81,7 +82,16 @@ const Player = (props) => {
             padding: "20px",
           }}
         >
-
+          <Button
+            component={Link}
+            to={`/players/${props.id}/edit`}
+            variant="contained"
+            size="small"
+            startIcon={<EditIcon />}
+            sx={{ borderRadius: 5, textTransform: "none" }}
+          >
+            Edit
+          </Button>
 
           <Button
             variant="contained"
