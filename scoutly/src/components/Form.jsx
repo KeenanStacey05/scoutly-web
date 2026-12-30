@@ -85,7 +85,7 @@ const AddPlayerForm = (props) => {
             width: "95%",
           }}
         >
-          Add Player
+          {props.buttonText}
         </Button>
       </div>
     </Box>
