@@ -10,6 +10,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import Chip from "@mui/material/Chip";
 import EditIcon from "@mui/icons-material/Edit";
 import { Link } from "react-router";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 const Player = (props) => {
 
   return (
@@ -82,6 +83,17 @@ const Player = (props) => {
             padding: "20px",
           }}
         >
+          <Button
+            component={Link}
+            to={`/players/${props.id}`}
+            variant="contained"
+            size="small"
+            startIcon={<VisibilityIcon />}
+            sx={{ borderRadius: 5, textTransform: "none" }}
+          >
+            View
+          </Button>
+
           <Button
             component={Link}
             to={`/players/${props.id}/edit`}
