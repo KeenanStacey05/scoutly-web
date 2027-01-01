@@ -111,6 +111,7 @@ function PlayersPage() {
             submit={formSubmitHandler}
             change={formChangeHandler}
             values={formState}
+            buttonText="Add Player"
           />
         </Grid>
       </Container>
