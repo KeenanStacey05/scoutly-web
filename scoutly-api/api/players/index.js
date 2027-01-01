@@ -6,7 +6,6 @@ const router = express.Router(); // eslint-disable-line
 
 // Get a user's players
 router.get('/', async (req, res) => {
-    console.log(req.user);
     const players = await Player.find({ userId: `${req.user._id}`});
     res.status(200).json(players);
 });
